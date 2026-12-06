@@ -9,6 +9,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          repository: simfeo/blender
+          ref: android
           submodules: recursive
           lfs: true
       - name: Pasang NDK yang benar
