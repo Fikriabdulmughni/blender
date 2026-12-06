@@ -12,9 +12,13 @@ jobs:
         with:
           submodules: recursive
           lfs: false
+      - name: Pasang Python 3.13 (deadsnakes)
+        run: |
+          sudo add-apt-repository -y ppa:deadsnakes/ppa
+          sudo apt-get update
+          sudo apt-get install -y python3.13 python3.13-dev python3.13-venv
       - name: Pasang library sistem
         run: |
-          sudo apt-get update
           sudo apt-get install -y libjpeg-dev libpng-dev libtiff-dev zlib1g-dev libzstd-dev \
             libfreetype-dev libxml2-dev libssl-dev libffi-dev libsqlite3-dev libeigen3-dev \
             libglew-dev libgl-dev libegl-dev libepoxy-dev libxxf86vm-dev libxi-dev libxrandr-dev \
@@ -22,7 +26,7 @@ jobs:
             libjemalloc-dev liblzo2-dev libsndfile1-dev libopenal-dev libopenexr-dev \
             libgmp-dev libfftw3-dev libavcodec-dev libavformat-dev libavutil-dev \
             libswscale-dev libswresample-dev libopenjp2-7-dev libxkbcommon-dev \
-            libwayland-dev python3-dev libpython3-dev libfmt-dev libvulkan-dev glslang-dev \
+            libwayland-dev libfmt-dev libvulkan-dev glslang-dev \
             libshaderc-dev libharfbuzz-dev libfribidi-dev
       - name: Pasang NDK sesuai env.sh
         run: |
@@ -40,10 +44,6 @@ jobs:
           fi
           test -f "$TC"
           echo "ANDROID_NDK_ROOT=$SDK/ndk/$NDK_VER" >> "$GITHUB_ENV"
-      - name: Sesuaikan versi Python ke 3.12 (tersedia di Ubuntu 24.04)
-        run: |
-          sed -i 's/-DWITH_HEADLESS=ON/-DPYTHON_VERSION=3.12 -DWITH_HEADLESS=ON/; s/-DBLENDER_ANDROID_CONFIG=/-DPYTHON_VERSION=3.12 -DBLENDER_ANDROID_CONFIG=/' build_files/android/build_apk.sh
-          grep -n "PYTHON_VERSION" build_files/android/build_apk.sh
       - name: Build lite
         run: build_files/android/build.py lite
       - name: Kumpulkan APK
