@@ -28,7 +28,7 @@ jobs:
             libswscale-dev libswresample-dev libopenjp2-7-dev libxkbcommon-dev \
             libwayland-dev libfmt-dev libvulkan-dev glslang-dev \
             libshaderc-dev libharfbuzz-dev libfribidi-dev \
-            libopenimageio-dev libopencolorio-dev
+            libopenimageio-dev openimageio-tools libopencolorio-dev
       - name: Pasang NDK sesuai env.sh
         run: |
           SDK="$HOME/android-sdk"
