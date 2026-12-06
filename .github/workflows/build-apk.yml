@@ -23,7 +23,7 @@ jobs:
             libgmp-dev libfftw3-dev libavcodec-dev libavformat-dev libavutil-dev \
             libswscale-dev libswresample-dev libopenjp2-7-dev libxkbcommon-dev \
             libwayland-dev python3-dev libpython3-dev libfmt-dev libvulkan-dev glslang-dev \
-            libshaderc-dev
+            libshaderc-dev libharfbuzz-dev libfribidi-dev
       - name: Pasang NDK sesuai env.sh
         run: |
           SDK="$HOME/android-sdk"
@@ -40,6 +40,10 @@ jobs:
           fi
           test -f "$TC"
           echo "ANDROID_NDK_ROOT=$SDK/ndk/$NDK_VER" >> "$GITHUB_ENV"
+      - name: Sesuaikan versi Python ke 3.12 (tersedia di Ubuntu 24.04)
+        run: |
+          sed -i 's/-DWITH_HEADLESS=ON/-DPYTHON_VERSION=3.12 -DWITH_HEADLESS=ON/; s/-DBLENDER_ANDROID_CONFIG=/-DPYTHON_VERSION=3.12 -DBLENDER_ANDROID_CONFIG=/' build_files/android/build_apk.sh
+          grep -n "PYTHON_VERSION" build_files/android/build_apk.sh
       - name: Build lite
         run: build_files/android/build.py lite
       - name: Kumpulkan APK
