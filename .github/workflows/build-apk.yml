@@ -28,7 +28,17 @@ jobs:
             libswscale-dev libswresample-dev libopenjp2-7-dev libxkbcommon-dev \
             libwayland-dev libfmt-dev libvulkan-dev glslang-dev \
             libshaderc-dev libharfbuzz-dev libfribidi-dev \
-            libopenimageio-dev openimageio-tools
+            libopenimageio-dev openimageio-tools ninja-build libexpat1-dev libyaml-cpp-dev
+      - name: Bangun OpenColorIO 2.3.0 dari sumber
+        run: |
+          git clone --depth 1 --branch v2.3.0 https://github.com/AcademySoftwareFoundation/OpenColorIO.git ocio
+          cmake -S ocio -B ocio/build -G Ninja -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_INSTALL_PREFIX=/usr/local \
+            -DOCIO_BUILD_APPS=OFF -DOCIO_BUILD_TESTS=OFF -DOCIO_BUILD_GPU_TESTS=OFF \
+            -DOCIO_BUILD_PYTHON=OFF -DOCIO_BUILD_DOCS=OFF -DOCIO_INSTALL_EXT_PACKAGES=ALL
+          cmake --build ocio/build -j"$(nproc)"
+          sudo cmake --install ocio/build
+          test -f /usr/local/lib/cmake/OpenColorIO/OpenColorIOConfig.cmake || test -f /usr/local/lib/x86_64-linux-gnu/cmake/OpenColorIO/OpenColorIOConfig.cmake
       - name: Pasang NDK sesuai env.sh
         run: |
           SDK="$HOME/android-sdk"
@@ -45,10 +55,6 @@ jobs:
           fi
           test -f "$TC"
           echo "ANDROID_NDK_ROOT=$SDK/ndk/$NDK_VER" >> "$GITHUB_ENV"
-      - name: Matikan OpenColorIO untuk konfigurasi lite
-        run: |
-          echo 'set(WITH_OPENCOLORIO OFF CACHE BOOL "" FORCE)' >> build_files/android/android_features_lite.cmake
-          tail -n 2 build_files/android/android_features_lite.cmake
       - name: Build lite
         run: build_files/android/build.py lite
       - name: Kumpulkan APK
