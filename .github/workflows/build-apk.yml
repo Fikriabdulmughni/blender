@@ -22,7 +22,8 @@ jobs:
             libjemalloc-dev liblzo2-dev libsndfile1-dev libopenal-dev libopenexr-dev \
             libgmp-dev libfftw3-dev libavcodec-dev libavformat-dev libavutil-dev \
             libswscale-dev libswresample-dev libopenjp2-7-dev libxkbcommon-dev \
-            libwayland-dev python3-dev libpython3-dev libfmt-dev libvulkan-dev glslang-dev
+            libwayland-dev python3-dev libpython3-dev libfmt-dev libvulkan-dev glslang-dev \
+            libshaderc-dev
       - name: Pasang NDK sesuai env.sh
         run: |
           SDK="$HOME/android-sdk"
