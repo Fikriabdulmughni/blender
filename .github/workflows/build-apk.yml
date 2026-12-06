@@ -6,6 +6,7 @@ jobs:
     timeout-minutes: 360
     env:
       GIT_LFS_SKIP_SMUDGE: "1"
+      NDK_VER: "30.0.14904198-beta1"
     steps:
       - uses: actions/checkout@v4
         with:
@@ -13,8 +14,21 @@ jobs:
           lfs: false
       - name: Pasang NDK sesuai env.sh
         run: |
-          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
-          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$HOME/android-sdk" "ndk;30.0.14904198-beta1"
+          SDK="$HOME/android-sdk"
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null 2>&1 || true
+          for ch in 0 1 2 3; do
+            if "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$SDK" --channel=$ch "ndk;$NDK_VER"; then break; fi
+          done
+          TC="$SDK/ndk/$NDK_VER/build/cmake/android.toolchain.cmake"
+          if [ ! -f "$TC" ]; then
+            echo "sdkmanager gagal, unduh langsung dari Google"
+            curl -fL -o ndk.zip "https://dl.google.com/android/repository/android-ndk-r30-beta1-linux.zip"
+            mkdir -p "$SDK/ndk"
+            unzip -q ndk.zip -d ndk-tmp
+            mv ndk-tmp/android-ndk-r30-beta1 "$SDK/ndk/$NDK_VER"
+          fi
+          test -f "$TC"
+          echo "ANDROID_NDK_ROOT=$SDK/ndk/$NDK_VER" >> "$GITHUB_ENV"
       - name: Build lite
         run: build_files/android/build.py lite
       - name: Kumpulkan APK
