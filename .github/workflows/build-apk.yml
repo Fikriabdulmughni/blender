@@ -28,7 +28,8 @@ jobs:
             libswscale-dev libswresample-dev libopenjp2-7-dev libxkbcommon-dev \
             libwayland-dev libfmt-dev libvulkan-dev glslang-dev \
             libshaderc-dev libharfbuzz-dev libfribidi-dev \
-            libopenimageio-dev openimageio-tools ninja-build libexpat1-dev libyaml-cpp-dev
+            libopenimageio-dev openimageio-tools ninja-build libexpat1-dev libyaml-cpp-dev \
+            libembree-dev
       - name: Bangun OpenColorIO 2.3.0 dari sumber
         run: |
           git clone --depth 1 --branch v2.3.0 https://github.com/AcademySoftwareFoundation/OpenColorIO.git ocio
@@ -38,7 +39,7 @@ jobs:
             -DOCIO_BUILD_PYTHON=OFF -DOCIO_BUILD_DOCS=OFF -DOCIO_INSTALL_EXT_PACKAGES=ALL
           cmake --build ocio/build -j"$(nproc)"
           sudo cmake --install ocio/build
-          test -f /usr/local/lib/cmake/OpenColorIO/OpenColorIOConfig.cmake || test -f /usr/local/lib/x86_64-linux-gnu/cmake/OpenColorIO/OpenColorIOConfig.cmake
+          test -f /usr/local/lib/cmake/OpenColorIO/OpenColorIOConfig.cmake
       - name: Pasang NDK sesuai env.sh
         run: |
           SDK="$HOME/android-sdk"
