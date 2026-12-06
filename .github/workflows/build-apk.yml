@@ -1,0 +1,21 @@
+name: Build Android APK (lite)
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - name: Build lite
+        run: build_files/android/build.py lite
+      - name: Kumpulkan APK
+        run: |
+          mkdir -p out
+          find ../blender_build_android -name '*.apk' -exec cp {} out/ \;
+      - uses: actions/upload-artifact@v4
+        with:
+          name: blender-android-lite
+          path: out/*.apk
+          if-no-files-found: error
