@@ -12,6 +12,17 @@ jobs:
         with:
           submodules: recursive
           lfs: false
+      - name: Pasang library sistem
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libjpeg-dev libpng-dev libtiff-dev zlib1g-dev libzstd-dev \
+            libfreetype-dev libxml2-dev libssl-dev libffi-dev libsqlite3-dev libeigen3-dev \
+            libglew-dev libgl-dev libxxf86vm-dev libxi-dev libxrandr-dev libxinerama-dev \
+            libxcursor-dev libboost-dev libpugixml-dev libtbb-dev libopenimageio-dev \
+            libjemalloc-dev liblzo2-dev libsndfile1-dev libopenal-dev libopencolorio-dev \
+            libopenexr-dev libopenvdb-dev libembree-dev libsdl2-dev libgmp-dev libfftw3-dev \
+            libavcodec-dev libavformat-dev libavutil-dev libswscale-dev libswresample-dev \
+            libjack-jackd2-dev libopenjp2-7-dev libxkbcommon-dev libwayland-dev
       - name: Pasang NDK sesuai env.sh
         run: |
           SDK="$HOME/android-sdk"
@@ -21,7 +32,6 @@ jobs:
           done
           TC="$SDK/ndk/$NDK_VER/build/cmake/android.toolchain.cmake"
           if [ ! -f "$TC" ]; then
-            echo "sdkmanager gagal, unduh langsung dari Google"
             curl -fL -o ndk.zip "https://dl.google.com/android/repository/android-ndk-r30-beta1-linux.zip"
             mkdir -p "$SDK/ndk"
             unzip -q ndk.zip -d ndk-tmp
