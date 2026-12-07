@@ -98,6 +98,20 @@ jobs:
           git -C lib/android_arm64 lfs pull || echo "lfs pull submodule gagal"
           f=lib/android_arm64/tbb/lib/libtbb.so
           if [ -f "$f" ]; then head -c 60 "$f"; echo; ls -l "$f"; fi
+      - name: Pastikan platform android-35 ada (fallback unduh langsung)
+        run: |
+          SDK="$HOME/android-sdk"
+          JAR="$SDK/platforms/android-35/android.jar"
+          if [ ! -f "$JAR" ]; then
+            mkdir -p "$SDK/platforms"
+            for r in r02 r01 r03; do
+              if curl -fL -o plat.zip "https://dl.google.com/android/repository/platform-35_$r.zip"; then
+                unzip -q -o plat.zip -d "$SDK/platforms" && break
+              fi
+            done
+          fi
+          test -f "$JAR"
+          ls -l "$JAR"
       - name: Cek android.jar dan kompilasi BlenderActivity (cepat)
         run: |
           SDK="$HOME/android-sdk"
