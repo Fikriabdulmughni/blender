@@ -82,6 +82,10 @@ jobs:
           PYEOF
           python3 /tmp/fix2.py
           grep -n "rna_usd_gen" build_files/android/build_apk.sh
+      - name: Beri izin eksekusi pada skrip
+        run: |
+          find build_files source tools -type f \( -name '*.py' -o -name '*.sh' \) -exec chmod +x {} + 2>/dev/null || true
+          ls -l source/blender/nodes/intern/discover_nodes.py
       - name: Build lite
         run: build_files/android/build.py lite
       - name: Kumpulkan APK
