@@ -29,7 +29,7 @@ jobs:
             libwayland-dev libfmt-dev libvulkan-dev glslang-dev \
             libshaderc-dev libharfbuzz-dev libfribidi-dev \
             libopenimageio-dev openimageio-tools ninja-build libexpat1-dev libyaml-cpp-dev \
-            libembree-dev
+            libembree-dev libopencv-dev
       - name: Bangun OpenColorIO 2.3.0 dari sumber
         run: |
           git clone --depth 1 --branch v2.3.0 https://github.com/AcademySoftwareFoundation/OpenColorIO.git ocio
