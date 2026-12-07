@@ -90,6 +90,12 @@ jobs:
           done
           head -n 2 source/blender/nodes/intern/discover_nodes.py
           ls -l source/blender/nodes/intern/discover_nodes.py
+      - name: Ambil file LFS di submodule lib/android_arm64
+        run: |
+          git lfs install
+          git -C lib/android_arm64 lfs pull || echo "lfs pull submodule gagal"
+          f=lib/android_arm64/tbb/lib/libtbb.so
+          if [ -f "$f" ]; then head -c 60 "$f"; echo; ls -l "$f"; fi
       - name: Build lite
         run: build_files/android/build.py lite
       - name: Kumpulkan APK
