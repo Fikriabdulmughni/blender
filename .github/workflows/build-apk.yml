@@ -98,6 +98,19 @@ jobs:
           git -C lib/android_arm64 lfs pull || echo "lfs pull submodule gagal"
           f=lib/android_arm64/tbb/lib/libtbb.so
           if [ -f "$f" ]; then head -c 60 "$f"; echo; ls -l "$f"; fi
+      - name: Cek android.jar dan kompilasi BlenderActivity (cepat)
+        run: |
+          SDK="$HOME/android-sdk"
+          echo "SDK=$SDK"
+          ls -la "$SDK" || true
+          ls -la "$SDK/platforms" || true
+          ls -la "$SDK/build-tools" || true
+          ls -l "$SDK/platforms/android-35/android.jar" || echo "android.jar android-35 TIDAK ADA"
+          java -version 2>&1 || true
+          javac -version 2>&1 || true
+          mkdir -p /tmp/jt
+          javac -classpath "$SDK/platforms/android-35/android.jar" -source 17 -target 17 -d /tmp/jt \
+            build_files/android/apk/app/src/main/java/org/blender/blender/BlenderActivity.java 2>&1 | head -n 40 || true
       - name: Build lite
         run: build_files/android/build.py lite
       - name: Kumpulkan APK
