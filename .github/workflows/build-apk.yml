@@ -56,9 +56,10 @@ jobs:
           fi
           test -f "$TC"
           echo "ANDROID_NDK_ROOT=$SDK/ndk/$NDK_VER" >> "$GITHUB_ENV"
-      - name: Set TEST_PYTHON_EXE untuk lite
+      - name: Set Python untuk tes CMake
         run: |
           echo 'set(TEST_PYTHON_EXE "/usr/bin/python3.13" CACHE FILEPATH "" FORCE)' >> build_files/android/android_features_lite.cmake
+          tail -n 1 build_files/android/android_features_lite.cmake
       - name: Build lite
         run: build_files/android/build.py lite
       - name: Kumpulkan APK
