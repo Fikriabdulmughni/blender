@@ -69,6 +69,19 @@ jobs:
           PYEOF
           python3 /tmp/fix.py
           grep -n "TEST_PYTHON_EXE" build_files/android/build_apk.sh
+      - name: Sisipkan stub rna_usd_gen.cc
+        run: |
+          cat > /tmp/fix2.py <<'PYEOF'
+          p = 'build_files/android/build_apk.sh'
+          s = open(p).read()
+          old = 'ninja -C "$BUILD" blender\n'
+          assert s.count(old) == 1, 'pola ninja tidak ditemukan'
+          s = s.replace(old, 'mkdir -p "$BUILD/source/blender/makesrna/intern"\ntouch "$BUILD/source/blender/makesrna/intern/rna_usd_gen.cc"\n' + old)
+          open(p, 'w').write(s)
+          print('ok')
+          PYEOF
+          python3 /tmp/fix2.py
+          grep -n "rna_usd_gen" build_files/android/build_apk.sh
       - name: Build lite
         run: build_files/android/build.py lite
       - name: Kumpulkan APK
