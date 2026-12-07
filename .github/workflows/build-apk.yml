@@ -85,6 +85,10 @@ jobs:
       - name: Beri izin eksekusi pada skrip
         run: |
           find build_files source tools -type f \( -name '*.py' -o -name '*.sh' \) -exec chmod +x {} + 2>/dev/null || true
+          find source build_files tools -type f -name '*.py' | while read -r f; do
+            head -n 1 "$f" | grep -q '^#!' || sed -i '1i #!/usr/bin/env python3' "$f"
+          done
+          head -n 2 source/blender/nodes/intern/discover_nodes.py
           ls -l source/blender/nodes/intern/discover_nodes.py
       - name: Build lite
         run: build_files/android/build.py lite
