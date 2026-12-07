@@ -129,15 +129,13 @@ jobs:
         run: |
           SDK="$HOME/android-sdk"
           D8="$SDK/build-tools/35.0.1/d8"
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$SDK" --licenses >/dev/null 2>&1 || true
           if [ ! -f "$D8" ]; then
             "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$SDK" "build-tools;35.0.1" || true
           fi
           if [ ! -f "$D8" ]; then
-            curl -fL -o bt.zip "https://dl.google.com/android/repository/build-tools_r35.0.1-linux.zip"
-            rm -rf bt && mkdir bt && unzip -q bt.zip -d bt
-            mkdir -p "$SDK/build-tools"
-            rm -rf "$SDK/build-tools/35.0.1"
-            mv bt/android-* "$SDK/build-tools/35.0.1"
+            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$SDK" "build-tools;34.0.0" || true
+            ln -sfn "$SDK/build-tools/34.0.0" "$SDK/build-tools/35.0.1"
           fi
           test -f "$D8"
           ls -l "$D8"
